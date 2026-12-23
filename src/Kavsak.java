@@ -1,5 +1,3 @@
-package trafikotopark.model;
-
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.Random;
@@ -105,4 +103,78 @@ public class Kavsak {
     public int getKalanSure() { return kalanSure; }
     public int getGecenArac() { return gecenArac; }
     public long getToplamBekleme() { return toplamBekleme; }
+}
+
+/** Kavşağa araç gelen yönler. */
+enum Yon {
+    KUZEY("Kuzey", 0.35),
+    GUNEY("Güney", 0.35),
+    DOGU("Doğu", 0.15),
+    BATI("Batı", 0.15);
+
+    private final String ad;
+    private final double gelisOlasiligi;
+
+    Yon(String ad, double gelisOlasiligi) {
+        this.ad = ad;
+        this.gelisOlasiligi = gelisOlasiligi;
+    }
+
+    public String getAd() {
+        return ad;
+    }
+
+    /** Bir saniye içinde bu yönden araç gelme olasılığı. */
+    public double getGelisOlasiligi() {
+        return gelisOlasiligi;
+    }
+
+    public boolean kuzeyGuneyMi() {
+        return this == KUZEY || this == GUNEY;
+    }
+}
+
+/** Trafik ışığının renkleri. */
+enum IsikRengi {
+    KIRMIZI, SARI, YESIL
+}
+
+// ===== Işık kuralları =====
+
+/** Yeşil ışığın kaç saniye yanacağına karar veren kural. */
+interface IsikStratejisi {
+    int yesilSuresi(int bekleyenArac);
+
+    String getAd();
+}
+
+/** Akıllı ışık: kuyruk uzadıkça yeşil süresini uzatır. */
+class AkilliStrateji implements IsikStratejisi {
+    private static final int EN_AZ = 4;
+    private static final int EN_COK = 25;
+
+    @Override
+    public int yesilSuresi(int bekleyenArac) {
+        return Math.max(EN_AZ, Math.min(EN_COK, bekleyenArac + 2));
+    }
+
+    @Override
+    public String getAd() {
+        return "Akıllı";
+    }
+}
+
+/** Klasik ışık: yoğunluğa bakmadan hep aynı süre. */
+class SabitStrateji implements IsikStratejisi {
+    private static final int SURE = 10;
+
+    @Override
+    public int yesilSuresi(int bekleyenArac) {
+        return SURE;
+    }
+
+    @Override
+    public String getAd() {
+        return "Sabit süre";
+    }
 }

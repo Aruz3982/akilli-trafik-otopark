@@ -1,14 +1,6 @@
-package trafikotopark;
-
 import java.nio.file.Path;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
-import trafikotopark.arayuz.AnaPencere;
-import trafikotopark.hata.VeriException;
-import trafikotopark.model.Kavsak;
-import trafikotopark.model.Otopark;
-import trafikotopark.veri.DosyaDeposu;
-import trafikotopark.veri.VeriDeposu;
 
 /** Programın başlangıç noktası: kayıtlı veriyi yükler ve pencereyi açar. */
 public class Main {

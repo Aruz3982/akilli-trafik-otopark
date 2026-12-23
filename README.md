@@ -4,7 +4,7 @@ Bir kavşağın trafik ışıklarını ve 20 araçlık bir otoparkı tek pencere
 
 **Hazırlayanlar:** Adil Emre Çelik, Nursaid Vural
 
-![Trafik simülasyonu](docs/ekranlar/02-trafik.png)
+![Trafik simülasyonu](docs/ekran-trafik.png)
 
 ## Özellikler
 
@@ -23,24 +23,24 @@ java -jar TrafikOtopark.jar
 
 Kodu değiştirdikten sonra `derle.bat` ile yeniden derleyin (JDK gerekir).
 
-## Testler
+## Dosyalar
 
-```
-javac --release 17 -encoding UTF-8 -sourcepath src -d out src/trafikotopark/Main.java test/trafikotopark/Testler.java
-java -cp out trafikotopark.Testler
-```
-
-## Klasörler
-
-| Klasör | İçerik |
+| Dosya | İçerik |
 | --- | --- |
-| `src/trafikotopark/model` | Araç, otopark ve kavşak kuralları |
-| `src/trafikotopark/arayuz` | Swing ekranları |
-| `src/trafikotopark/veri` | Dosyaya kaydetme ve yükleme |
-| `src/trafikotopark/hata` | Özel istisna sınıfları |
-| `test` | Testler |
-| `docs` | Ekran görüntüleri ve UML diyagramları |
+| `src/Main.java` | Programı başlatır |
+| `src/Otopark.java` | Otopark, araç sınıfları, ücretler ve hatalar |
+| `src/Kavsak.java` | Kavşak simülasyonu ve ışık kuralları |
+| `src/DosyaDeposu.java` | Dosyaya kaydetme ve yükleme |
+| `src/AnaPencere.java` | Pencere ve bütün ekranlar |
+| `src/Testler.java` | Otomatik testler |
+| `docs` | Dokümantasyon ve görseller |
 
-![UML sınıf diyagramı](docs/uml/uml-1-otopark.png)
+Testleri çalıştırmak için:
 
-![Otopark yönetimi](docs/ekranlar/03-otopark.png)
+```
+java -cp TrafikOtopark.jar Testler
+```
+
+![UML sınıf diyagramı](docs/uml.png)
+
+![Otopark yönetimi](docs/ekran-otopark.png)

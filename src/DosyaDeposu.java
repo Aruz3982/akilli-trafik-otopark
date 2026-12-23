@@ -1,5 +1,3 @@
-package trafikotopark.veri;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -8,14 +6,17 @@ import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
-import trafikotopark.hata.OtoparkException;
-import trafikotopark.hata.VeriException;
-import trafikotopark.model.Arac;
-import trafikotopark.model.AracTuru;
-import trafikotopark.model.Kavsak;
-import trafikotopark.model.Otopark;
-import trafikotopark.model.ParkKaydi;
-import trafikotopark.model.Yon;
+
+/** Verinin nerede saklandığını gizler; ileride veritabanı da takılabilir. */
+interface VeriDeposu {
+    void otoparkKaydet(Otopark otopark) throws VeriException;
+
+    void otoparkYukle(Otopark otopark) throws VeriException;
+
+    void kavsakKaydet(Kavsak kavsak) throws VeriException;
+
+    void kavsakYukle(Kavsak kavsak) throws VeriException;
+}
 
 /** Verileri noktalı virgülle ayrılmış metin dosyalarında saklar. */
 public class DosyaDeposu implements VeriDeposu {
@@ -127,5 +128,12 @@ public class DosyaDeposu implements VeriDeposu {
 
     private static VeriException bozukSatir(Path dosya, String satir, Exception neden) {
         return new VeriException(dosya + " dosyasında bozuk satır: " + satir, neden);
+    }
+}
+
+/** Veri dosyası okunamadığında veya yazılamadığında fırlatılır. */
+class VeriException extends Exception {
+    public VeriException(String mesaj, Throwable neden) {
+        super(mesaj, neden);
     }
 }

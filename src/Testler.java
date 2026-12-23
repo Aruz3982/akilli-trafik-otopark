@@ -1,12 +1,7 @@
-package trafikotopark;
-
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.util.Random;
-import trafikotopark.hata.*;
-import trafikotopark.model.*;
-import trafikotopark.veri.DosyaDeposu;
 
 /** Ek kütüphane gerektirmeyen küçük test programı. */
 public class Testler {
