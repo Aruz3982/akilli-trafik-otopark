@@ -2,6 +2,8 @@
 
 Bir kavşağın trafik ışıklarını ve 20 araçlık bir otoparkı tek pencereden yöneten Java masaüstü uygulaması.
 
+**Hazırlayanlar:** Adil Emre Çelik, Nursaid Vural
+
 ![Trafik simülasyonu](docs/ekranlar/02-trafik.png)
 
 ## Özellikler
